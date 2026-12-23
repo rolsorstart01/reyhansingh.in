@@ -182,7 +182,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .act__meta { display: flex; flex-direction: column; gap: 2px; color: var(--muted); text-transform: uppercase; padding-top: 4px; }
 .act__key { color: var(--text); font-size: 15.5px; }
 .act__desc { color: var(--muted); font-size: 15px; margin-top: 10px; max-width: 60ch; }
-#act-thermacache .act__role { color: var(--warm); }
+.act__status { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+.act__status--warm { color: var(--warm); border-color: rgba(255, 138, 91, .4); }
 
 /* About */
 .about__body { display: grid; grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
