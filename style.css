@@ -154,6 +154,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .index .row__link:hover { color: var(--text); }
 .row__link:hover .row__title { transform: translateX(12px); }
 .row__link:hover .row__go { color: var(--accent); }
+.index .row__link--static, .index:hover .row__link--static { color: var(--text); }
+.row__link--static:hover .row__title { transform: none; }
 
 .preview {
   position: fixed; left: 0; top: 0; width: 320px; aspect-ratio: 16 / 10; pointer-events: none; z-index: 20;
