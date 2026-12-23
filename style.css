@@ -55,6 +55,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .loader__bar { width: 45vw; max-width: 640px; height: 1px; background: var(--line); }
 .loader__bar span { display: block; height: 100%; width: 0; background: var(--text); }
 .is-loaded .loader { opacity: 0; visibility: hidden; }
+.js.no-loader .loader { display: none; }
 
 /* Top info grid */
 .top { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; padding-top: var(--pad); }
@@ -111,7 +112,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .strip {
   display: flex; gap: 16px; padding: 0 var(--pad) var(--pad); overflow-x: auto;
-  scroll-snap-type: x mandatory; scrollbar-width: none;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
 }
 .strip::-webkit-scrollbar { display: none; }
 .card {
