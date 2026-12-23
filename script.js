@@ -118,7 +118,7 @@
           if (en.isIntersecting) links.forEach((l) => l.classList.toggle('is-here', l.getAttribute('href') === '#' + en.target.id));
         });
       }, { rootMargin: '-45% 0px -45% 0px' });
-      ['work', 'activities', 'about', 'recognition', 'contact'].forEach((id) => { const el = document.getElementById(id); if (el) watch.observe(el); });
+      ['work', 'about', 'recognition', 'contact'].forEach((id) => { const el = document.getElementById(id); if (el) watch.observe(el); });
     }
   }
 })();
