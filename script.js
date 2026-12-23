@@ -101,4 +101,24 @@
       });
     });
   }
+  // Phone dock: show after the first screen, mark the section in view
+  const dock = document.querySelector('.dock');
+  if (dock) {
+    const top = document.querySelector('.top');
+    const onScroll = () => {
+      const past = window.scrollY > (top ? top.offsetHeight * 0.6 : 400);
+      const nearEnd = window.innerHeight + window.scrollY > document.body.scrollHeight - 40;
+      dock.classList.toggle('is-on', past && !nearEnd);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    if ('IntersectionObserver' in window) {
+      const links = dock.querySelectorAll('.dock__link');
+      const watch = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) links.forEach((l) => l.classList.toggle('is-here', l.getAttribute('href') === '#' + en.target.id));
+        });
+      }, { rootMargin: '-45% 0px -45% 0px' });
+      ['work', 'activities', 'about', 'recognition', 'contact'].forEach((id) => { const el = document.getElementById(id); if (el) watch.observe(el); });
+    }
+  }
 })();
