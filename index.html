@@ -1,67 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home | Reyhan Singh</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="canonical" href="https://reyhansingh.in/current-page/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reyhan Singh — Builder of websites and products</title>
+  <meta name="description" content="Reyhan Singh builds websites, turns ideas into real products, and documents what he learns along the way. Projects include Ideaiser, CareerPivot and HQ Sport Lab.">
+  <link rel="canonical" href="https://reyhansingh.in/">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <meta name="theme-color" content="#0f1112">
+  <meta property="og:title" content="Reyhan Singh">
+  <meta property="og:description" content="I build websites, turn ideas into real products, and document what I learn along the way.">
+  <meta property="og:url" content="https://reyhansingh.in/">
+  <meta property="og:image" content="https://reyhansingh.in/logo.png">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-
 <body>
-    <header>
-        <div class="header-container">
-            <div class="logo">
-                <a href="index.html">
-                    <img src="logo.png" alt="Reyhan Singh Logo" id="site-logo">
-                </a>
-            </div>
+  <a class="skip" href="#main">Skip to content</a>
 
-            <button class="menu-toggle" aria-label="Toggle Menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+  <div class="loader" aria-hidden="true">
+    <div class="loader__row"><span class="dot"></span><span class="loader__count">0</span>%</div>
+    <div class="loader__bar"><span></span></div>
+  </div>
 
-            <nav id="nav-menu">
-                <ul>
-                    <li><a href="/index.html" class="active">Home</a></li>
-                    <li><a href="Menu/projects.html">Projects</a></li>
-                    <li><a href="Menu/contact.html">Contact</a></li>
-                    <li><a href="Menu/acheivments.html">Achievements</a></li>
-                </ul>
-            </nav>
+  <header class="top" id="top">
+    <div class="grid">
+      <section class="col" aria-labelledby="h-intro">
+        <h2 class="label" id="h-intro"><span class="dot"></span>Intro</h2>
+        <div class="id">
+          <img src="/Images/mark.png" alt="" width="40" height="40" class="id__mark">
+          <div>
+            <p class="mono strong">Reyhan Singh</p>
+            <p class="mono">Builder · Websites &amp; products</p>
+          </div>
         </div>
-    </header>
-    <main>
-        <div>
-            <h1 class="reveal">Hi, I’m Reyhan Singh.</h1>
-            <section class="reveal">
-                <p>
-                    I build websites, turn ideas into real products, and document what I learn along the way. This space
-                    is
-                    a collection of my projects, experiments, and experiences—what worked, what didn’t, and what I’d do
-                    better next time.
-                </p>
-                <p>
-                    I’m interested in building things that are simple, useful, and scalable. Whether it’s a website, an
-                    app,
-                    or a small idea with big potential, I focus on learning fast and improving constantly.
-                </p>
-                <p>
-                    If you’re curious about how things are made, how ideas evolve, or just want to explore my work,
-                    you’re
-                    in the right place.
-                </p>
-            </section>
+        <p class="mono">India — IST [<time class="clock">--:--</time>].</p>
+        <p class="mono">Open for website projects.</p>
+      </section>
+
+      <section class="col" aria-labelledby="h-focus">
+        <h2 class="label" id="h-focus"><span class="dot"></span>Focus</h2>
+        <p class="tag mono">What I build</p>
+        <ul class="mono list">
+          <li>Websites</li>
+          <li>Apps</li>
+          <li>AI-powered tools</li>
+          <li>Small ideas with big potential</li>
+        </ul>
+        <p class="tag mono">Approach</p>
+        <p class="mono">Simple. Useful. Scalable.</p>
+      </section>
+
+      <section class="col" aria-labelledby="h-rec">
+        <h2 class="label" id="h-rec"><span class="dot"></span>Recognition</h2>
+        <p class="tag mono">WhiteHat Jr</p>
+        <ul class="mono list">
+          <li>Certified Full Stack Developer</li>
+          <li>"Creator for Life"</li>
+        </ul>
+        <p class="tag mono">Covers</p>
+        <p class="mono">Core programming, design thinking, AI app development.</p>
+      </section>
+
+      <section class="col" aria-labelledby="h-work">
+        <h2 class="label" id="h-work"><span class="dot"></span>Work</h2>
+        <ul class="mono list">
+          <li><a href="#work">Ideaiser</a> <span class="muted">/ AI idea coach</span></li>
+          <li><a href="#work">CareerPivot</a> <span class="muted">/ Career plans</span></li>
+          <li><a href="#work">HQ Sport Lab</a> <span class="muted">/ Court booking</span></li>
+        </ul>
+      </section>
+
+      <section class="col" aria-labelledby="h-connect">
+        <h2 class="label" id="h-connect"><span class="dot"></span>Connect</h2>
+        <ul class="mono list">
+          <li><a href="mailto:reyhansingh01@gmail.com">Email</a></li>
+          <li><a href="https://github.com/rolsorstart01" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+        <p class="mono muted">Not taking calls right now.</p>
+        <a class="btn-bracket mono" href="#contact">Build me a website</a>
+      </section>
+    </div>
+
+    <div class="statement-wrap">
+      <h1 class="statement split">I build websites, turn ideas into <a href="#work" class="statement__link">real products<sup>03</sup></a>, and document what I learn along the way.</h1>
+    </div>
+
+    <div class="strip-bar">
+      <span class="mono muted scroll-hint">Scroll<span class="scroll-line"></span></span>
+      <div class="toggle" role="tablist" aria-label="Show work or recognition">
+        <button role="tab" aria-selected="true" aria-controls="strip-work" id="tab-work" class="toggle__btn is-on">Work <span class="mono">①</span></button>
+        <button role="tab" aria-selected="false" aria-controls="strip-rec" id="tab-rec" class="toggle__btn">Recognition <span class="mono">②</span></button>
+      </div>
+      <span class="spacer"></span>
+    </div>
+
+    <div class="strip" id="strip-work" role="tabpanel" aria-labelledby="tab-work">
+      <a class="card" href="https://rolsorstart01.github.io/Ideaiser/" target="_blank" rel="noopener">
+        <img src="/Images/work/ideaiser.jpg" alt="Ideaiser home page" width="1200" height="750">
+        <span class="card__meta mono"><span>Ideaiser</span><span>Visit ↗</span></span>
+      </a>
+      <a class="card" href="https://rolsorstart01.github.io/CareerPivot/" target="_blank" rel="noopener">
+        <img src="/Images/work/careerpivot.jpg" alt="CareerPivot home page" width="1200" height="750">
+        <span class="card__meta mono"><span>CareerPivot</span><span>Visit ↗</span></span>
+      </a>
+      <a class="card" href="https://hqsport.in" target="_blank" rel="noopener">
+        <img src="/Images/work/hqsport.jpg" alt="HQ Sport Lab home page" width="1200" height="719">
+        <span class="card__meta mono"><span>HQ Sport Lab</span><span>Visit ↗</span></span>
+      </a>
+    </div>
+    <div class="strip strip--rec" id="strip-rec" role="tabpanel" aria-labelledby="tab-rec" hidden>
+      <a class="card card--cert" href="#recognition">
+        <img src="/Images/whitehatjr.png" alt="WhiteHat Jr certificate" width="924" height="1212" loading="lazy">
+        <span class="card__meta mono"><span>WhiteHat Jr</span><span>Details ↓</span></span>
+      </a>
+      <div class="card card--note">
+        <p class="label"><span class="dot"></span>Creator for Life</p>
+        <p>Certified Full Stack Developer from WhiteHat Jr, covering core programming, design thinking and advanced AI app development.</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="section__head">
+        <h2 class="label" id="work-title"><span class="dot"></span>Selected work</h2>
+        <p class="mono muted">{ 03 }</p>
+      </div>
+
+      <ol class="index">
+        <li class="row">
+          <a href="https://rolsorstart01.github.io/Ideaiser/" target="_blank" rel="noopener" class="row__link" data-img="/Images/work/ideaiser.jpg">
+            <span class="mono muted row__n">{ N.01 }</span>
+            <span class="row__title">Ideaiser</span>
+            <span class="row__desc">An AI-powered business idea coach that helps founders refine, validate and improve their startup ideas. It turns a business concept into structured feedback and clear next steps.</span>
+            <span class="mono row__tag">AI · Web app</span>
+            <span class="mono row__go">Visit ↗</span>
+          </a>
+          <img class="row__img" src="/Images/work/ideaiser.jpg" alt="" loading="lazy" width="1200" height="750">
+        </li>
+        <li class="row">
+          <a href="https://rolsorstart01.github.io/CareerPivot/" target="_blank" rel="noopener" class="row__link" data-img="/Images/work/careerpivot.jpg">
+            <span class="mono muted row__n">{ N.02 }</span>
+            <span class="row__title">CareerPivot</span>
+            <span class="row__desc">A personalized career strategist for professionals who feel stuck. It looks at skills, finances and constraints, then builds 6-month, 1-year and 2-year plans.</span>
+            <span class="mono row__tag">AI · Web app</span>
+            <span class="mono row__go">Visit ↗</span>
+          </a>
+          <img class="row__img" src="/Images/work/careerpivot.jpg" alt="" loading="lazy" width="1200" height="750">
+        </li>
+        <li class="row">
+          <a href="https://hqsport.in" target="_blank" rel="noopener" class="row__link" data-img="/Images/work/hqsport.jpg">
+            <span class="mono muted row__n">{ N.03 }</span>
+            <span class="row__title">HQ Sport Lab</span>
+            <span class="row__desc">The website for Kolkata's rooftop pickleball facility: courts, coaching and amenities, with sessions booked online.</span>
+            <span class="mono row__tag">Website · Booking</span>
+            <span class="mono row__go">Visit ↗</span>
+          </a>
+          <img class="row__img" src="/Images/work/hqsport.jpg" alt="" loading="lazy" width="1200" height="719">
+        </li>
+      </ol>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="section__head">
+        <h2 class="label" id="about-title"><span class="dot"></span>About</h2>
+        <p class="mono muted">{ Hi, I'm Reyhan }</p>
+      </div>
+      <div class="about__body">
+        <p class="lead split">This space is a collection of my projects, experiments and experiences: what worked, what didn't, and what I'd do better next time.</p>
+        <div class="about__cols">
+          <p>I'm interested in building things that are simple, useful and scalable. Whether it's a website, an app, or a small idea with big potential, I focus on learning fast and improving constantly.</p>
+          <p>If you're curious about how things are made, how ideas evolve, or you just want to explore my work, you're in the right place.</p>
         </div>
-    </main>
-    <footer>
-        <p>&copy; 2025 Reyhan Singh. All rights reserved.</p>
-    </footer>
-    <script src="script.js"></script>
+      </div>
+    </section>
+
+    <section class="section" id="recognition" aria-labelledby="rec-title">
+      <div class="section__head">
+        <h2 class="label" id="rec-title"><span class="dot"></span>Achievements</h2>
+        <p class="mono muted">{ 01 }</p>
+      </div>
+      <div class="award">
+        <img src="/Images/whitehatjr.png" alt="WhiteHat Jr Full Stack Developer certificate" width="924" height="1212" loading="lazy">
+        <div class="award__text">
+          <p class="mono muted">WhiteHat Jr</p>
+          <h3 class="award__title">Certified Full Stack Developer</h3>
+          <p>Proficiency in core programming, design thinking and advanced AI app development. Recognized as a "Creator for Life."</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <p class="label"><span class="dot"></span>Contact</p>
+      <h2 class="contact__title split" id="contact-title">Let's build something.</h2>
+      <p class="contact__note">If you'd like me to build you a website, reach out by email. I'm not available for calls right now.</p>
+      <div class="contact__links">
+        <a class="pill" href="mailto:reyhansingh01@gmail.com">reyhansingh01@gmail.com</a>
+        <span class="pill pill--ghost">+91 8582858888</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__col"><p class="label">Edition</p><p class="mono"><span class="year">2026</span> ©</p></div>
+    <div class="foot__col"><p class="label">Local time</p><p class="mono"><time class="clock">--:--</time> IST</p></div>
+    <nav class="foot__col foot__links mono" aria-label="Footer">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#recognition">Achievements</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="foot__top mono" href="#top">Back to top ↑</a>
+  </footer>
+
+  <div class="preview" aria-hidden="true"><img alt=""></div>
+  <script src="/script.js" defer></script>
 </body>
-
 </html>

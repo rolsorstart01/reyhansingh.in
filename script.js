@@ -1,103 +1,104 @@
-/**
- * REYHAN SINGH - Main Website Script
- * Focused on smooth interactions and aesthetic reveals.
- */
+/* Reyhan Singh — 2026 edition */
+(() => {
+  const doc = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-document.addEventListener('DOMContentLoaded', () => {
-
-    // --- 1. MOBILE NAVIGATION LOGIC ---
-    const menuToggle = document.querySelector('.menu-toggle');
-    const navMenu = document.getElementById('nav-menu');
-    const body = document.body;
-
-    if (menuToggle && navMenu) {
-        const toggleMenu = (state) => {
-            const isOpen = state !== undefined ? state : !navMenu.classList.contains('active');
-
-            menuToggle.classList.toggle('active', isOpen);
-            navMenu.classList.toggle('active', isOpen);
-
-            // Prevent scrolling background when menu is open
-            body.style.overflow = isOpen ? 'hidden' : 'initial';
-        };
-
-        menuToggle.addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleMenu();
-        });
-
-        // Close menu when clicking a link
-        navMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => toggleMenu(false));
-        });
-
-        // Close menu when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!navMenu.contains(e.target) && !menuToggle.contains(e.target)) {
-                toggleMenu(false);
-            }
-        });
-    }
-
-    // --- 2. ACTIVE LINK HIGHLIGHTING ---
-    // Handle paths more robustly for different folder structures
-    const currentPath = window.location.pathname;
-    const navLinks = document.querySelectorAll('nav a');
-
-    navLinks.forEach(link => {
-        const href = link.getAttribute('href');
-        // Check if path ends with href or contains it (handles ../ folders)
-        if (currentPath.includes(href.replace('../', '')) && href !== '../index.html') {
-            link.classList.add('active');
-        } else if ((currentPath === '/' || currentPath.endsWith('index.html')) && href.includes('index.html')) {
-            link.classList.add('active');
+  // Split headings into words for the reveal
+  document.querySelectorAll('.split').forEach((el) => {
+    let i = 0;
+    const walk = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            const w = document.createElement('span'); w.className = 'w';
+            const inner = document.createElement('span'); inner.textContent = part;
+            inner.style.setProperty('--i', i++);
+            w.appendChild(inner); frag.appendChild(w);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1 && child.tagName !== 'SUP') {
+          walk(child);
         }
-    });
-
-    // --- 3. SCROLL REVEAL & HEADER AESTHETICS ---
-    const reveals = document.querySelectorAll('.reveal');
-    const header = document.querySelector('header');
-
-    const handleScroll = () => {
-        const windowHeight = window.innerHeight;
-        const revealPoint = 100;
-
-        // Reveal Elements Animation
-        reveals.forEach(reveal => {
-            const elementTop = reveal.getBoundingClientRect().top;
-            if (elementTop < windowHeight - revealPoint) {
-                reveal.classList.add('active');
-            }
-        });
-
-        // Dynamic Header Styling (Add shadow/blur when scrolling down)
-        if (header) {
-            if (window.scrollY > 20) {
-                header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.5)';
-                header.style.borderColor = 'rgba(255, 255, 255, 0.15)';
-            } else {
-                header.style.boxShadow = 'none';
-                header.style.borderColor = 'rgba(255, 255, 255, 0.08)';
-            }
-        }
+      });
     };
+    walk(el);
+  });
 
-    // --- 4. SMOOTH SCROLLING ---
-    // Makes internal anchor links scroll smoothly
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
+  // Stagger strip cards
+  document.querySelectorAll('.strip').forEach((s) => [...s.children].forEach((c, i) => c.style.setProperty('--i', i)));
+
+  // Loader: count to 100, once per visit
+  const loader = document.querySelector('.loader');
+  const count = document.querySelector('.loader__count');
+  const bar = document.querySelector('.loader__bar span');
+  const reveal = () => {
+    doc.classList.add('is-loaded');
+    document.querySelectorAll('.top .split').forEach((el) => el.classList.add('is-in'));
+  };
+  const seen = sessionStorage.getItem('rs-seen');
+  if (reduce || seen || !loader) {
+    reveal();
+  } else {
+    sessionStorage.setItem('rs-seen', '1');
+    const start = performance.now();
+    const dur = 1100;
+    const tick = (t) => {
+      const p = Math.min(1, (t - start) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      count.textContent = Math.round(e * 100);
+      bar.style.width = e * 100 + '%';
+      if (p < 1) requestAnimationFrame(tick); else setTimeout(reveal, 150);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // Reveal headings further down on scroll
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+  }, { threshold: 0.2 }) : null;
+  document.querySelectorAll('main .split').forEach((el) => (io ? io.observe(el) : el.classList.add('is-in')));
+
+  // Live IST clock
+  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+  const clocks = document.querySelectorAll('.clock');
+  const setTime = () => { const t = fmt.format(new Date()); clocks.forEach((c) => (c.textContent = t)); };
+  setTime(); setInterval(setTime, 15000);
+  document.querySelectorAll('.year').forEach((y) => (y.textContent = new Date().getFullYear()));
+
+  // Work / Recognition toggle
+  const tabs = document.querySelectorAll('.toggle__btn');
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.classList.toggle('is-on', on);
+      t.setAttribute('aria-selected', on);
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
+  }));
 
-    // Initialize on Scroll & Load
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Run once on load
-});
+  // Cursor-follow preview on the work index (mouse only)
+  const preview = document.querySelector('.preview');
+  if (preview && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    const img = preview.querySelector('img');
+    let x = 0, y = 0, cx = 0, cy = 0, raf = null;
+    const loop = () => {
+      cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
+      preview.style.transform = `translate(${cx + 24}px, ${cy - 100}px) scale(${preview.classList.contains('is-on') ? 1 : 0.85})`;
+      raf = requestAnimationFrame(loop);
+    };
+    document.querySelectorAll('.row__link').forEach((link) => {
+      link.addEventListener('mouseenter', (e) => {
+        img.src = link.dataset.img; x = cx = e.clientX; y = cy = e.clientY;
+        preview.classList.add('is-on'); if (!raf) loop();
+      });
+      link.addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; });
+      link.addEventListener('mouseleave', () => {
+        preview.classList.remove('is-on');
+        setTimeout(() => { if (!preview.classList.contains('is-on')) { cancelAnimationFrame(raf); raf = null; } }, 400);
+      });
+    });
+  }
+})();
