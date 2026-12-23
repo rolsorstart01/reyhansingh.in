@@ -214,7 +214,7 @@
             <p class="act__role">Founder &amp; Lead Architect</p>
           </div>
           <p class="mono act__meta"><span class="act__status act__status--warm">In progress</span></p>
-          <div class="act__body"><p class="act__key">Building an AI infrastructure product that sends each AI request to the GPU best placed to serve it, so servers stay fast without overheating.</p></div>
+          <div class="act__body"><p class="act__key">Architected a Layer-7 GPU inference gateway that resolves the conflict between cache reuse and heat, scoring each request on cache hits, queue depth, temperature and memory before it is sent to a GPU.</p><p class="act__desc">Benchmarked a power-of-two-choices (P2C) scheduler and CUDA MPS isolation across 50 parallel streams. Prototype results on small models: 71.1% faster time to first token on cache hits, about 90% KV cache hit rate, peak GPU temperature held under 61.2°C, and 0 out-of-memory crashes.</p></div>
         </li>
         <li class="act">
           <span class="mono muted act__n">{ A.02 }</span>
