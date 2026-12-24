@@ -86,7 +86,7 @@
       const timeP = clamp((t - start) / minDur);
       const eased = 1 - Math.pow(1 - timeP, 2.2);
       const goal = pageReady ? eased : Math.min(eased, 0.88);
-      if (t - lastStep > (repeat ? 70 : 110) || goal === 1) {
+      if (t - lastStep > (repeat ? 90 : 150) || goal === 1) {
         lastStep = t;
         const next = Math.round(goal * 100);
         if (next !== shown) { shown = next; setNum(shown); }
