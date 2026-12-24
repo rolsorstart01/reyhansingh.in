@@ -89,7 +89,7 @@
       preview.style.transform = `translate(${cx + 24}px, ${cy - 100}px) scale(${preview.classList.contains('is-on') ? 1 : 0.85})`;
       raf = requestAnimationFrame(loop);
     };
-    document.querySelectorAll('.row__link').forEach((link) => {
+    document.querySelectorAll('.row__link[data-img]').forEach((link) => {
       link.addEventListener('mouseenter', (e) => {
         img.src = link.dataset.img; x = cx = e.clientX; y = cy = e.clientY;
         preview.classList.add('is-on'); if (!raf) loop();
