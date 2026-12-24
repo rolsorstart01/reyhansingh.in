@@ -19,17 +19,23 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
-  <script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('rs-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-loader')}catch(e){}</script>
+  <script>document.documentElement.classList.add('js');try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-loader')}catch(e){}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <div class="loader" aria-hidden="true">
-    <div class="loader__row"><span class="dot"></span><span class="loader__count">0</span>%</div>
-    <div class="loader__bar"><span></span></div>
+    <div class="loader__inner">
+      <div class="loader__top mono"><span><span class="dot"></span>Reyhan Singh</span><span>Websites &amp; products</span><span>Edition 2026</span></div>
+      <div class="loader__bottom">
+        <div class="loader__num"><span class="roll"><span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="roll"><span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="roll"><span><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></span><span class="loader__pct">%</span></div>
+        <div class="loader__bar"><span></span></div>
+      </div>
+    </div>
   </div>
 
-  <header class="top" id="top">
+  <div class="hero" id="top">
+  <header class="top">
     <div class="grid">
       <section class="col" aria-labelledby="h-intro">
         <h2 class="label" id="h-intro"><span class="dot"></span>Intro</h2>
@@ -89,15 +95,22 @@
     </div>
 
     <div class="statement-wrap">
-      <h1 class="statement split">I build websites for businesses, turn ideas into <a href="#work" class="statement__link">real products<sup>15</sup></a>, and document what I learn along the way.</h1>
+      <div class="stage">
+        <h1 class="statement split" data-step="0">I build websites for businesses, turn ideas into <a href="#work" class="statement__link">real products<sup>15</sup></a>, and document what I learn along the way.</h1>
+        <p class="statement statement--2 split" data-step="1">I've built for a restaurant, an art studio, a construction firm and a pickleball club, and earned <span class="warm">₹40,000+</span> from client work so far.</p>
+        <p class="statement statement--3 split" data-step="2">I'm based in India and taking on <a href="#contact" class="statement__link">new website projects</a> now. Tell me what your business needs and I'll build it.</p>
+        <p class="statement spot split" data-spot="products">Nine products I've built on my own, from an AI inference gateway to a game in design.</p>
+        <p class="statement spot split" data-spot="rec">Certified as a full stack developer, accepted into Lumos Fellows, and <span class="warm">₹40,000+</span> earned from clients.</p>
+      </div>
     </div>
 
     <div class="strip-bar">
-      <span class="mono muted scroll-hint">Scroll<span class="scroll-line"></span></span>
+      <span class="mono muted scroll-hint">Scroll<span class="scroll-line"><i></i></span></span>
       <div class="toggle" role="tablist" aria-label="Show client work, products or recognition">
-        <button role="tab" aria-selected="true" aria-controls="strip-work" id="tab-work" class="toggle__btn is-on">Work <span class="mono">①</span></button>
-        <button role="tab" aria-selected="false" aria-controls="strip-products" id="tab-products" class="toggle__btn">Products <span class="mono">②</span></button>
-        <button role="tab" aria-selected="false" aria-controls="strip-rec" id="tab-rec" class="toggle__btn">Recognition <span class="mono">③</span></button>
+        <span class="toggle__ind" aria-hidden="true"></span>
+        <button role="tab" aria-selected="true" aria-controls="strip-work" id="tab-work" class="toggle__btn is-on" data-key="work">Work <span class="mono">①</span></button>
+        <button role="tab" aria-selected="false" aria-controls="strip-products" id="tab-products" class="toggle__btn" data-key="products" tabindex="-1">Products <span class="mono">②</span></button>
+        <button role="tab" aria-selected="false" aria-controls="strip-rec" id="tab-rec" class="toggle__btn" data-key="rec" tabindex="-1">Recognition <span class="mono">③</span></button>
       </div>
       <span class="spacer"></span>
     </div>
@@ -119,7 +132,7 @@
         <img src="/Images/work/hqsport.jpg" alt="HQ Sport Lab home page" width="1200" height="719">
         <span class="card__meta mono"><span>HQ Sport Lab · Client</span><span>Visit ↗</span></span>
       </a>
-      <a class="card card--note" href="#client-work">
+      <a class="card card--note" href="#client-work" data-cursor="See all ↓">
         <p class="label"><span class="dot"></span>Also built</p>
         <p>A CRM + POS for The Rouge in Kolkata, and a CRM for another Kolkata restaurant.</p>
         <span class="mono note__go">See all work ↓</span>
@@ -144,22 +157,23 @@
       </a>
     </div>
     <div class="strip strip--rec" id="strip-rec" role="tabpanel" aria-labelledby="tab-rec" hidden>
-      <a class="card card--cert" href="#recognition">
+      <a class="card card--cert" href="#recognition" data-cursor="Details ↓">
         <img src="/Images/whitehatjr.png" alt="WhiteHat Jr certificate" width="924" height="1212" loading="lazy">
         <span class="card__meta mono"><span>WhiteHat Jr</span><span>Details ↓</span></span>
       </a>
-      <a class="card card--note" href="#recognition">
+      <a class="card card--note" href="#recognition" data-cursor="Details ↓">
         <p class="label"><span class="dot"></span>Lumos Fellows</p>
         <p>Accepted into a selective 6-week AI incubator for high school builders, with a 75% merit scholarship.</p>
         <span class="mono note__go">Details ↓</span>
       </a>
-      <a class="card card--note" href="#recognition">
+      <a class="card card--note" href="#recognition" data-cursor="Details ↓">
         <p class="label"><span class="dot"></span>Client revenue</p>
         <p class="note__big">₹40,000+</p>
         <p>Earned from websites built for paying clients.</p>
       </a>
     </div>
   </header>
+  </div>
 
   <main id="main">
     <section class="section" id="work" aria-labelledby="work-title">
@@ -411,6 +425,7 @@
   </nav>
 
   <div class="preview" aria-hidden="true"><img alt=""></div>
+  <div class="cursor" aria-hidden="true"><span class="cursor__text"></span></div>
   <script src="/script.js" defer></script>
 </body>
 </html>
