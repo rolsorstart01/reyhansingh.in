@@ -79,6 +79,32 @@
     });
   }));
 
+  // Strips: let a mouse wheel and click-and-drag move them sideways
+  document.querySelectorAll('.strip').forEach((strip) => {
+    strip.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      const max = strip.scrollWidth - strip.clientWidth;
+      if (max <= 0) return;
+      if ((e.deltaY < 0 && strip.scrollLeft <= 0) || (e.deltaY > 0 && strip.scrollLeft >= max - 1)) return;
+      e.preventDefault();
+      strip.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 32 : 1);
+    }, { passive: false });
+    let down = false, startX = 0, startLeft = 0, moved = false;
+    strip.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = strip.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 5) { moved = true; strip.classList.add('is-dragging'); }
+      if (moved) strip.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => { down = false; strip.classList.remove('is-dragging'); });
+    strip.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    strip.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+
   // Cursor-follow preview on the work index (mouse only)
   const preview = document.querySelector('.preview');
   if (preview && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {

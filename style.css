@@ -118,6 +118,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
 }
 .strip::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .strip { scroll-snap-type: none; cursor: grab; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .strip::-webkit-scrollbar { display: block; height: 6px; }
+  .strip::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+  .strip.is-dragging { cursor: grabbing; }
+  .strip.is-dragging .card { pointer-events: none; }
+}
 .card {
   position: relative; flex: 0 0 auto; height: var(--card-h); aspect-ratio: 16 / 10;
   border-radius: 6px; overflow: hidden; background: var(--bg-2); scroll-snap-align: start;
