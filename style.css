@@ -367,6 +367,7 @@ a.pill:hover { background: var(--accent); border-color: var(--accent); color: va
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 18px; }
   .grid .col:first-child { grid-column: 1 / -1; }
   .col--hide-sm { display: none; }
+  .loader__top > span:nth-child(2) { display: none; }
   .statement-wrap { padding: 44px var(--pad) 36px; }
   .statement { font-size: clamp(30px, 8.4vw, 40px); line-height: 1.12; }
   .strip-bar { grid-template-columns: 1fr; justify-items: start; padding-bottom: 14px; }
